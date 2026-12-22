@@ -12,6 +12,7 @@ const imageModules = import.meta.glob<ImageModule>(
 export const CONTENT_IMAGE_WIDTHS = [480, 720, 960, 1080, 1440];
 export const CONTENT_IMAGE_MAX_WIDTH = 1440;
 export const CONTENT_IMAGE_SIZES = '(min-width: 768px) 672px, 100vw';
+export const HALF_CONTENT_IMAGE_SIZES = '(min-width: 768px) 336px, 100vw';
 
 export const CARD_IMAGE_WIDTHS = [240, 320, 480, 640];
 export const CARD_IMAGE_MAX_WIDTH = 640;

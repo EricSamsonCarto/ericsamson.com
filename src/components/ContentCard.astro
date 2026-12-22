@@ -30,6 +30,8 @@ const CARD_STYLES: Record<CardSize, { height: string; gradient: string; date: st
   },
 };
 
+const SEAMLESS_ROUNDED_CORNERS = 'rounded-lg [mask-image:linear-gradient(#000,#000)]';
+
 const { title, date, slug, thumbnail, collection, eager = false, size = 'small' } = Astro.props;
 
 const getUrl = () => {
@@ -42,8 +44,8 @@ const url = getUrl();
 const styles = CARD_STYLES[size];
 ---
 
-<article class="group relative overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
-  <a href={url} class="block relative">
+<article class="group relative rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
+  <a href={url} class:list={['block relative', SEAMLESS_ROUNDED_CORNERS]}>
     {thumbnail && (
       <div class:list={['relative overflow-hidden', styles.height]}>
         <Image

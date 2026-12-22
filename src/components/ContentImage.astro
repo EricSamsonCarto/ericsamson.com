@@ -4,6 +4,7 @@ import {
   CONTENT_IMAGE_MAX_WIDTH,
   CONTENT_IMAGE_SIZES,
   CONTENT_IMAGE_WIDTHS,
+  HALF_CONTENT_IMAGE_SIZES,
   qualityFor,
   resolveContentImage,
 } from '../lib/content-images';
@@ -12,9 +13,11 @@ type Props = {
   src: string;
   alt: string;
   loading?: 'eager' | 'lazy';
+  width?: 'full' | 'half';
 };
 
-const { src, alt, loading = 'lazy' } = Astro.props;
+const { src, alt, loading = 'lazy', width = 'full' } = Astro.props;
+const isHalf = width === 'half';
 const image = resolveContentImage(src);
 ---
 
@@ -24,6 +27,7 @@ const image = resolveContentImage(src);
   quality={qualityFor(image)}
   alt={alt}
   widths={CONTENT_IMAGE_WIDTHS}
-  sizes={CONTENT_IMAGE_SIZES}
+  sizes={isHalf ? HALF_CONTENT_IMAGE_SIZES : CONTENT_IMAGE_SIZES}
+  class:list={[isHalf && 'mx-auto md:w-1/2']}
   loading={loading}
 />

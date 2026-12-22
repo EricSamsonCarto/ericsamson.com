@@ -1,0 +1,40 @@
+---
+title: "Deskshift: A timer that gets me out of my chair"
+description: "Get up and move around, old man. Try to actually use your standing desk."
+date: 2026-12-21
+thumbnail: "../../assets/images/projects/deskshift/deskshift.jpg"
+github: "https://github.com/EricSamsonCarto/deskshift"
+link: "https://deskshift.net"
+linkText: "Visit deskshift.net"
+---
+
+import ContentImage from '../../components/ContentImage.astro';
+
+I built [Deskshift](https://deskshift.net) this week to help me get up off my chair more often. I have been working a lot lately, and have been glued to my desk.
+I often forget to actually use my standing desk, so the idea is to have a reminder that tells me to use it. As I'm getting older, I have pain everywhere: hamstrings, neck, back. Motion is lotion. So, Deskshift.
+
+There are already a lot of versions of this kind of app. I am aware. I built this because I personally didn't like any of the options after trying a handful. And we are at a point where I knew I could point claude at this problem and build something pretty quickly.
+
+What I like about mine is you can set a "hard alarm" that requires you to manually type a code word in order to shut it off. Typically, most notifications and alarms are easily ignored; this forces you to look at the event.
+
+This is the first application I have written specifically for Apple silicon. I just recently bought a new MacBook Air, and have enjoyed customizing my top menu bar. 
+It's written in Rust using Tauri 2, and React for the two small windows.
+There is also a windows version that I have tested on my work laptop. They are both unsigned applications, and dealing with this from a mac perspective was new for me. I was finally able to get it to install and run for individuals with one single terminal line:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EricSamsonCarto/deskshift/main/install.sh | bash
+```
+
+Deskshift sits in your menu bar and can cycle between sit, stand, and walk at different intervals that you can set. You can create your own presets, or use the existing ones.
+
+<ContentImage src="projects/deskshift/settings.jpg" alt="Deskshift Settings" width="half" />
+
+If you set one of them to a hard alarm, it will beep and flash at you until you type your code word. You can set the code word within the settings, the default is "stretch".
+
+<ContentImage src="projects/deskshift/deskshift_alarm.jpg" alt="Deskshift Alarm" width="half" />
+
+Setting an interval to notification gives you a quiet popup, but you can turn on a gentle noise for them within settings, optionally.
+
+<ContentImage src="projects/deskshift/timetosit.jpg" alt="Deskshift Sit" width="half" />
+
+Try it out! Download the latest release from [GitHub](https://github.com/EricSamsonCarto/deskshift/releases), or use the install script above.
