@@ -35,3 +35,6 @@ _local_assets/
 
 # local note taking
 /docs
+
+# plans: kept local only, never in the repo
+/plans
